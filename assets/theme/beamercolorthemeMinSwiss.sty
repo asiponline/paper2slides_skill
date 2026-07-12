@@ -1,0 +1,37 @@
+% beamercolorthemeMinSwiss.sty
+% Swiss International Style color system for Beamer.
+% Design tokens live here. To re-skin the whole deck, change ONLY this file.
+\ProvidesPackage{beamercolorthemeMinSwiss}[2026-07-10 Swiss minimalist color theme]
+
+% ---- Design tokens (edit here to re-skin) ----
+\definecolor{mInsBg}{RGB}{255,255,255}      % background (paper white)
+\definecolor{mInsInk}{RGB}{17,17,17}        % primary ink (near black)
+\definecolor{mInsMuted}{RGB}{107,107,107}   % secondary / captions
+\definecolor{mInsRule}{RGB}{229,229,229}    % hairline rules
+\definecolor{mInsAccent}{RGB}{229,72,77}    % SINGLE anchor color (vermilion)
+
+% ---- Beamer color assignments ----
+\setbeamercolor{background canvas}{bg=mInsBg}
+\setbeamercolor{normal text}{fg=mInsInk}
+\setbeamercolor{title}{fg=mInsInk}
+\setbeamercolor{subtitle}{fg=mInsMuted}
+\setbeamercolor{frametitle}{fg=mInsInk}
+\setbeamercolor{author}{fg=mInsInk}
+\setbeamercolor{institute}{fg=mInsMuted}
+\setbeamercolor{date}{fg=mInsMuted}
+\setbeamercolor{footline}{fg=mInsMuted}
+\setbeamercolor{caption}{fg=mInsMuted}
+\setbeamercolor{caption name}{fg=mInsMuted}
+
+% bullets: accent for top level only, muted thereafter
+\setbeamercolor{itemize item}{fg=mInsAccent}
+\setbeamercolor{itemize subitem}{fg=mInsMuted}
+\setbeamercolor{itemize subsubitem}{fg=mInsMuted}
+
+% accent is reserved for emphasis / markers / key numbers
+\setbeamercolor{alerted text}{fg=mInsAccent}
+
+\setbeamercolor{block title}{fg=mInsInk}
+\setbeamercolor{block body}{fg=mInsInk}
+\setbeamercolor{section in toc}{fg=mInsInk}
+\setbeamercolor{structure}{fg=mInsInk}

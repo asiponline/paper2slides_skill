@@ -1,0 +1,37 @@
+% common.tex — Shared Swiss design tokens + TikZ building blocks for paper-slides diagrams.
+% Included via \input{common} from standalone *.diag.tex files.
+% Keeps every drawn figure in the SAME visual language as the MinSwiss deck:
+% white boxes, 0.8pt ink hairline, single accent for the ONE emphasized node/arrow.
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,shapes.geometric,decorations.pathmorphing}
+\usepackage{fontspec}
+\setsansfont{TeX Gyre Heros}
+\usepackage{fontawesome5}
+
+\definecolor{mInsAccent}{RGB}{229,72,77}
+\definecolor{mInsInk}{RGB}{17,17,17}
+\definecolor{mInsMuted}{RGB}{107,107,107}
+\definecolor{mInsRule}{RGB}{229,229,229}
+
+\tikzset{
+  every node/.style={font=\sffamily},
+  % standard box (ink hairline, white fill)
+  mbox/.style={draw=mInsInk, line width=0.8pt, rounded corners=3pt, fill=white,
+                 text=mInsInk, font=\sffamily\small, minimum height=1.05cm, text width=#1, align=center},
+  mbox/.default={2.7cm},
+  % accent box (the single highlighted element)
+  maccent/.style={draw=mInsAccent, line width=1.4pt, rounded corners=3pt, fill=white,
+                   text=mInsAccent, font=\sffamily\small\bfseries, minimum height=1.05cm, text width=#1, align=center},
+  maccent/.default={2.7cm},
+  % soft/dashed box (context, not a primary actor)
+  msoft/.style={draw=mInsMuted, dashed, line width=0.8pt, rounded corners=3pt, fill=white,
+                 text=mInsMuted, font=\sffamily\small, minimum height=1.05cm, text width=#1, align=center},
+  msoft/.default={2.7cm},
+  % arrows
+  marrow/.style={-{Stealth[length=7pt,width=6pt]}, line width=1.1pt, draw=mInsInk},
+  mredarrow/.style={-{Stealth[length=7pt,width=6pt]}, line width=1.4pt, draw=mInsAccent},
+  % labels & titles
+  mlab/.style={font=\sffamily\scriptsize, text=mInsMuted},
+  mtitle/.style={font=\sffamily\bfseries\small, text=mInsInk},
+}

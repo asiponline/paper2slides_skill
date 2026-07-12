@@ -1,0 +1,31 @@
+% beamerfontthemeMinSwiss.sty
+% Typography: one Latin sans (Helvetica-like) + one CJK sans.
+% Hierarchy is carried by SIZE + WEIGHT, never by decoration.
+\ProvidesPackage{beamerfontthemeMinSwiss}[2026-07-10 Swiss minimalist font theme]
+
+\RequirePackage{fontspec}
+\RequirePackage{xeCJK}
+
+% Latin sans — TeX Gyre Heros ships with TeX Live (cross-platform Helvetica clone).
+% If unavailable on your machine, swap to "Arial" or "Helvetica Neue".
+\setsansfont{TeX Gyre Heros}[Ligatures=TeX]
+
+% CJK sans — Microsoft YaHei is reliable on Windows. Swap to "Noto Sans CJK SC"
+% on Linux/macOS if needed.
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmainfont{Microsoft YaHei}
+
+\renewcommand{\familydefault}{\sfdefault}
+
+% ---- Beamer font roles ----
+\setbeamerfont{title}{size=\huge,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\normalsize,series=\normalfont}
+\setbeamerfont{author}{size=\normalsize}
+\setbeamerfont{institute}{size=\small}
+\setbeamerfont{date}{size=\small}
+\setbeamerfont{footline}{size=\tiny}
+\setbeamerfont{section title}{size=\huge,series=\bfseries}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{caption}{size=\small}

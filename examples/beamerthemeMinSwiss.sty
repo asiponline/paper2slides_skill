@@ -1,0 +1,134 @@
+% beamerthemeMinSwiss.sty
+% Swiss International Style Beamer theme.
+% Principle: LOCKED layouts + SINGLE accent + hairline rules + generous grid.
+% The agent FILLS content into these frames; it must NOT invent new styles.
+\ProvidesPackage{beamerthemeMinSwiss}[2026-07-10 Swiss minimalist Beamer theme]
+
+\usecolortheme{MinSwiss}
+\usefonttheme{MinSwiss}
+
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+
+% ---- Global chrome ----
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded=false,shadow=false]
+% Keep frame body content top-aligned. Beamer centers frame bodies vertically
+% by default, which made paper-slide text look too low on sparse pages.
+\beamer@centeredfalse
+
+% bullet markers (blacksquare is a math symbol -> wrap in $ $)
+\setbeamertemplate{itemize item}{\color{mInsAccent}\scriptsize$\blacksquare$}
+\setbeamertemplate{itemize subitem}{\color{mInsMuted}\textendash}
+\setbeamertemplate{itemize subsubitem}{\color{mInsMuted}\textbullet}
+\setlength{\leftmargini}{1.2em}
+\setlength{\leftmarginii}{1.0em}
+
+% ---- Frametitle with a hairline beneath ----
+\setbeamertemplate{frametitle}{
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=1.5em,rightskip=1.5em,vmode]{frametitle}
+    \vskip 1.0em
+    {\usebeamerfont{frametitle}\insertframetitle\par}
+    \ifx\insertframesubtitle\@empty\else
+      \vskip 0.2em
+      {\usebeamerfont{framesubtitle}\color{mInsMuted}\insertframesubtitle\par}
+    \fi
+    \vskip 0.5em
+    {\color{mInsRule}\rule{\dimexpr\paperwidth-3em\relax}{0.6pt}}
+    \vskip 0.7em
+  \end{beamercolorbox}
+}
+
+% ---- Minimal footline ----
+\setbeamertemplate{footline}{
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=1.5em,rightskip=1.5em,ht=2.4ex,dp=1.4ex]{footline}
+    \color{mInsMuted}\insertshorttitle
+    \hfill
+    \color{mInsMuted}\insertframenumber\ /\ \inserttotalframenumber
+  \end{beamercolorbox}
+}
+
+% ---- Title page ----
+\setbeamertemplate{title page}{
+  \vspace*{0.16\paperheight}
+  {\hspace{1.5em}\color{mInsAccent}\rule{2.5em}{2pt}}\par
+  \vskip 0.7em
+  {\hspace{1.5em}\usebeamerfont{title}\inserttitle\par}
+  \ifx\insertsubtitle\@empty\else
+    \vskip 0.4em
+    {\hspace{1.5em}\usebeamerfont{subtitle}\insertsubtitle\par}
+  \fi
+  \vskip 1.0em
+  {\hspace{1.5em}\color{mInsRule}\rule{\dimexpr\paperwidth-3em\relax}{0.6pt}}\par
+  \vskip 1.0em
+  {\hspace{1.5em}\usebeamerfont{author}\insertauthor\par}
+  {\hspace{1.5em}\usebeamerfont{institute}\insertinstitute\par}
+  {\hspace{1.5em}\usebeamerfont{date}\insertdate\par}
+  \vspace*{\fill}
+}
+
+% =====================================================================
+% LOCKED LAYOUTS — the agent chooses one of these per frame and fills.
+% =====================================================================
+
+% Section divider
+\newcommand{\mInsSection}[1]{%
+  \begin{frame}[plain,t]
+    \vspace*{0.22\paperheight}
+    {\hspace{1.5em}\color{mInsAccent}\rule{2.5em}{2pt}}\par
+    \vskip 0.6em
+    {\hspace{1.5em}\usebeamerfont{section title}#1\par}
+    \vskip 0.5em
+    {\hspace{1.5em}\color{mInsRule}\rule{\dimexpr\paperwidth-3em\relax}{0.6pt}}\par
+    \vspace*{\fill}
+  \end{frame}
+}
+
+% Figure with caption
+\newcommand{\mInsFigure}[3][0.72]{%
+  \begin{center}
+    \includegraphics[width=#1\linewidth]{#2}\par
+    \vskip 0.35em
+    {\color{mInsMuted}\small #3}
+  \end{center}
+}
+
+% Two columns (top aligned, equal width)
+\newcommand{\mInsTwoCol}[2]{%
+  \begin{columns}[t,onlytextwidth]
+    \begin{column}{0.48\textwidth}#1\end{column}\hfill
+    \begin{column}{0.48\textwidth}#2\end{column}
+  \end{columns}
+}
+
+% Big statistic / key number (the one place accent may go large)
+\newcommand{\mInsBigStat}[2]{%
+  {\color{mInsAccent}\usebeamerfont{title}\huge\bfseries #1}\par
+  \vskip 0.25em
+  {\color{mInsMuted}\small #2}
+}
+
+% Pull quote
+\newcommand{\mInsQuote}[2]{%
+  {\large “#1”}\par
+  \vskip 0.4em
+  {\color{mInsMuted}\small — #2}
+}
+
+% Caption helper
+\newcommand{\mInsCaption}[1]{{\color{mInsMuted}\small #1}}
+
+% Numbered step sequence — for algorithms, pipelines, procedures (Swiss-minimal).
+% Used via: \begin{mInsSteps}\mInsStep ...\mInsStep ...\end{mInsSteps}
+\newcounter{mInsStepCtr}
+\newenvironment{mInsSteps}
+  {\setcounter{mInsStepCtr}{0}%
+   \begin{list}{}{%
+     \leftmargin=1.6em \labelwidth=1.1em \labelsep=0.5em \itemindent=0pt
+     \parsep=0.35em \itemsep=0.35em}}
+  {\end{list}}
+\newcommand{\mInsStep}{%
+  \stepcounter{mInsStepCtr}%
+  \item[\color{mInsAccent}\bfseries\themInsStepCtr.]}

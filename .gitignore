@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.fls
+*.fdb_latexmk
+*.xdv
+*.bbl
+*.blg
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local secrets
+*.token
+.env

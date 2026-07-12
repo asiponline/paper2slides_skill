@@ -1,0 +1,117 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{MinSwiss}
+\graphicspath{{examples/}}
+
+\title{ASCON：轻量级认证加密}
+\subtitle{面向物联网的高效 AEAD 原语}
+\author{易平川 \quad 尹朝峰}
+\institute{OpenHITLS 密码库测试组}
+\date{组会汇报 · 2026}
+
+\begin{document}
+
+\maketitle
+
+% ============ 背景 ============
+\mInsSection{背景}
+
+\begin{frame}{资源受限的物联网设备}
+  \begin{itemize}
+    \item 传感器、RFID、植入式设备：算力与内存极其有限
+    \item 传统 AEAD（如 AES-GCM）在 8-bit MCU 上代价过高
+    \item 同时需要\alert{机密性}与\alert{完整性}的轻量方案
+  \end{itemize}
+\end{frame}
+
+% ============ 问题 ============
+\mInsSection{问题}
+
+\begin{frame}{现有方案的两难}
+  \mInsTwoCol{
+    \textbf{软件友好}
+    \begin{itemize}
+      \item 基于 ARX，吞吐高
+      \item 但侧信道防护弱
+    \end{itemize}
+  }{
+    \textbf{硬件友好}
+    \begin{itemize}
+      \item 基于 AES 轮函数
+      \item 但面积与功耗大
+    \end{itemize}
+  }
+  \vskip 1em
+  目标：\alert{同一算法同时适配软、硬件}，且不牺牲安全边界。
+\end{frame}
+
+% ============ 方法 ============
+\mInsSection{方法}
+
+\begin{frame}{ASCON 的核心结构}
+  \mInsFigure[0.62]{figure-architecture}{ASCON-128a 加密流程：初始化、处理关联数据、加密、最终化。}
+  \[
+    C \;=\; \mathcal{P}\!\left(P \oplus IV\right)\big[\,:\,|P|\,\big]
+  \]
+\end{frame}
+
+\begin{frame}{关键参数（ASCON-128a）}
+  \centering
+  \begin{tabular}{lc}
+    \toprule
+    参数 & 取值 \\
+    \midrule
+    状态宽度 & 320 bit \\
+    速率 $r$ & 128 bit \\
+    轮数 $a$ & 12 \\
+    密钥 /  nonce & 128 / 128 bit \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% ============ 结果 ============
+\mInsSection{结果}
+
+\begin{frame}{实测收益}
+  \mInsBigStat{2.4$\times$}{相较 AES-GCM 在 8-bit MCU 上的周期数下降}
+  \vskip 1em
+  \begin{itemize}
+    \item 软件实现仅需约 \alert{~3.5 KB} 代码与 RAM
+    \item CAESAR 竞赛最终胜选（轻便型）
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{性能对比}
+  \centering
+  \begin{tabular}{lcc}
+    \toprule
+    算法 & 周期/字节 & 状态(bit) \\
+    \midrule
+    AES-GCM & 18.2 & 1280 \\
+    ASCON-128a & \alert{7.6} & 320 \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% ============ 结论 ============
+\mInsSection{结论}
+
+\begin{frame}{总结}
+  \begin{itemize}
+    \item ASCON 以\alert{单一设计}兼顾软/硬件效率
+    \item 小状态、低内存，天然适配物联网
+    \item 已成为 NIST 轻量级密码标准候选
+  \end{itemize}
+  \vskip 1em
+  \mInsQuote{轻量不是妥协安全，而是重新分配代价。}{ASCON 设计者}
+\end{frame}
+
+\begin{frame}[plain]
+  \vfill
+  \centering
+  {\usebeamerfont{title}谢谢}\par
+  \vskip 0.5em
+  {\color{mInsMuted}\small 问答环节欢迎交流}
+  \vfill
+\end{frame}
+
+\end{document}

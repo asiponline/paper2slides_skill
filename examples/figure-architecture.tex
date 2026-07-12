@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\small,>=stealth,thick]
+  \draw (0,0) rectangle (2,1.2) node[midway]{Plaintext $P$};
+  \draw[->] (2,0.6) -- (3,0.6) node[midway,above]{$\oplus$};
+  \draw (3,0) rectangle (5,1.2) node[midway]{IV};
+  \draw[->] (5,0.6) -- (6,0.6);
+  \draw (6,0) rectangle (8.5,1.2) node[midway]{Permutation $\mathcal{P}$};
+  \draw[->] (8.5,0.6) -- (9.5,0.6);
+  \draw (9.5,0) rectangle (11.5,1.2) node[midway]{Ciphertext $C$};
+  \draw[->] (8.5,1.8) -- (8.5,1.2) node[midway,right]{truncate};
+  \node at (5.75,-0.6) {ASCON-128a encryption flow};
+\end{tikzpicture}
+\end{document}
