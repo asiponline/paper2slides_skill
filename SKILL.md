@@ -5,16 +5,16 @@ description: >-
   Beamer 幻灯片（.tex + 编译出的 .pdf）。当用户说“把这篇论文做成 slides /
   汇报 PPT”、“生成极简风学术演示”、“paper to slides”、“论文转幻灯片”时触发。
   支持中文与数学公式原生渲染；锁定版式 + 单一锚点色，杜绝“AI 味”土味设计。
-  v3 升级：图标（fontawesome5）+ 三类图源（①精确裁切文内图 ②按内容绘制 ③网络实例图）
-  + 深挖背景/动机（1–3 帧）。交付物为 Beamer PDF（不输出 PowerPoint）。
+  支持图标（fontawesome5）与三类图源（①精确裁切文内图 ②按内容绘制 ③网络实例图），
+  并支持深挖背景/动机（1–3 帧）。最终交付 Beamer 源文件与编译好的 PDF。
 ---
 
-# Paper → Slides (Swiss Minimal) — v3
+# Paper → Slides (Swiss Minimal)
 
 把学术论文转化为**瑞士国际主义极简风**的 Beamer 幻灯片。设计哲学：
 **锁定版式，禁止自由发挥；单一锚点色；先读懂逻辑，再生成内容；编译即自检。**
 
-## 核心升级（v3 新增）
+## 核心能力
 - **图标（fontawesome5）**：`\mInsIcon{name}` 在锚点色中以小图标作小节/要点标记；`\mInsIcon[mInsMuted]{name}` 用中性灰作非强调标签。严禁其它颜色图标。
 - **三类图源，主动组合**：
   - **① 精确裁切文内图表**（`scripts/crop_figure.py`）：从论文已有 PNG/PDF 图中按归一化坐标裁出特定子面板，聚焦关键细节。
@@ -27,7 +27,7 @@ description: >-
 2. 全篇**仅 1 个锚点色** `mInsAccent`（朱红），只用于：小节标记、关键数字、强调词（`\alert`）、图标、算法步骤序号、绘制图中唯一被强调的节点/箭头。绝不用于正文段落或大块填充。
 3. 每页必须来自**锁定版式**之一（见下）。不得为排版手搓内联 tikz/自定义盒子；**绘制图必须以独立 `*.diag.tex` 文件编译为 PDF 后再 `\includegraphics`**（这是被认可的“绘制”，不破坏锁定版式）。
 4. **垂直位置**：普通内容页必须顶部对齐；禁止用 `\vfill`、底部对齐或大段正向 `\vspace` 把文本推到下半区（标题页/致谢页除外）。
-5. **编译必须成功**：跑 `scripts/build_deck.sh` 并修复所有错误后再交付；最终交付 `deck.tex` + `deck.pdf`（本 skill 不输出 PowerPoint）。
+5. **编译必须成功**：跑 `scripts/build_deck.sh` 并修复所有错误后再交付；最终交付 `deck.tex` + `deck.pdf`。
 6. **网络图铁律**：③ 只允许 CC-BY / CC-BY-SA / 公有领域素材；每次抓取都要用 `fetch_web_asset.py` 把作者/许可/来源写入 `CREDITS.md`；不得编造署名。
 
 ## 工作流（严格按顺序）
@@ -36,12 +36,12 @@ description: >-
    - 若有论文源工程 / `.tex` / `figures/`：先跑 `scripts/collect_assets.py --source <project-or-main.tex> --pdf <paper.pdf> --out assets/paper-assets` 复制原始图。
    - 只有 PDF 时：`scripts/collect_assets.py --pdf <paper.pdf> --out assets/paper-assets` 按图注位置自动精裁（兜底）。
 3. **逻辑理解（必做，写 tex 前完成）**：产出「论文逻辑结构摘要」——一句话研究问题；动机与领域空白；方法管线；关键算法清单；图表资产清单（含三类图源可用性评估）；实验与结果要点 + 关键数；结论与展望。
-4. **图源决策（v3 核心）**：对每张计划中的图，决定走 ① / ② / ③：
+4. **图源决策（本 skill 核心）**：对每张计划中的图，决定走 ① / ② / ③：
    - 文内已有且只需局部聚焦 → **①** `crop_figure.py` 精确裁切子面板。
    - 文中没有、但概念/协议/模型适合可视化 → **②** 写 `*.diag.tex` 用 `make_diagrams.py` 绘制。
    - 背景/动机需要真实世界佐证 → **③** 用 `fetch_web_asset.py` 抓 CC 图并署名。
    三类图应**主动组合**，让 slides 既有论文原图、也有自制澄清图、也有真实示例。
-5. **背景/动机判断（v3 放宽）**：若动机/领域铺垫薄弱或领域对听众陌生 → 规划 **1–3 帧**“`[背景]`”帧，用「动机挖掘」结构化：
+5. **背景/动机判断**：若动机/领域铺垫薄弱或领域对听众陌生 → 规划 **1–3 帧**“`[背景]`”帧，用「动机挖掘」结构化：
    - (a) 领域为何重要（配 ③ 网络实例图）；
    - (b) 现有方案的具体失败点（配 ② 绘制对比图或 ① 裁图）；
    - (c) 由此产生的空白。
@@ -80,18 +80,18 @@ description: >-
 - **`\mInsTwoCol` 里 `\mInsFigure` 不能做某一栏的「唯一首个」子元素**：若左栏（或右栏）中 `\mInsFigure` 是**该栏第一个也是唯一**的内容，beamer 的 `column`/`minipage` 环境闭合会被吞掉，报错 `begin{minipage} ... ended by end{altenv}`、`Missing }`、`Runaway argument?`，且错误总指到 `\end{frame}`。修复：在该栏先放一个非图占位（`\vspace*{1em}` 或文字/大数），把图放到**第二**个子元素或换到另一栏；或直接把图改为整栏 `\mInsFigure`（不在 TwoCol 内）。已验证：图作为 TwoCol 某栏的「第二个/后续」子元素时正常（如背景帧里先放文字再放图）。
 - **`\mInsFigure[w]{path}{` 后不要紧跟 `%`**：避免 `}{%` 这种「图注左花括号后立刻注释」。在 TwoCol 参数里它会触发 `Runaway argument?`（xelatex 把换行吞掉后参数扫不到结尾）。改用 `{` 后直接换行（TeX 把换行当空格），图注仍可多行书写。
 - **`\mInsBigStat{$\mathbf{X}$}{...}` 的 `\mathbf{` 必须在本 `$` 内闭合**：写成 `$\mathbf{3.67\times}$`（不要写成 `$\mathbf{3.67\times$` 漏掉 `}`）。
-- **本 skill 只交付 Beamer PDF，不输出 PowerPoint**：PPTX 导出（含 `pdf_to_pptx.py` 图像型回退与 `pptx_helpers.py` 原生方案）已移除。若用户明确要求 `.pptx` 再单独评估，不要默认产出。
+- **交付物边界**：本 skill 生成 Beamer 源文件 `deck.tex` 与编译产物 `deck.pdf`。输出范围即此，不生成其他格式的演示文稿。
 - **③ 网络图要「准」不要「多」**：用户明确反馈「图找得不准」宁可少放。优先用**与论文语境吻合**的图——真实硬件/场景（如本文评估板 NXP LPC55S69、资源受限 MCU 如 ESP32、smart meter），**不要**拿 Raspberry Pi 4（非资源受限）或某款无关老芯片的裸片照（如 Intel 486 die）冒充 PUF 来源，那属于不准。抓图前在 Commons 用 `ESP32` / `ARM Cortex-M33` / `smart meter` 之类与论文主体一致的关键词搜，确认主体一致再抓；用 TikZ 图（②）或论文自有裁图（①）补足概念，比强行塞不准的网络图更好。
-- **`\mInsFigure` 必须同时约束宽和高（防「触底线」）**：原宏只约束 `width=#1\linewidth`，对高宽比 < ~2 的图（如 poster 概览图 3:2、性能图 ~1.6:1），按宽度缩放后高度会超出可用文本区 → 图底贴住/越过脚线（用户反馈「触底线」）。修复：在 `\includegraphics` 中**同时加** `height=0.60\textheight,keepaspectratio`，让 LaTeX 在宽高超限时自动等比缩小。默认 scale 从 0.72 降至 0.68，caption skip 从 0.35em 降至 0.25em。同时可将 frametitle 底部 skip 从 `0.7em` 减到 `0.55em` 以整体上移内容。此修复已写入 v2 版本主题文件；新建 deck 应直接使用带 height 约束的版本。
+- **`\mInsFigure` 必须同时约束宽和高（防「触底线」）**：原宏只约束 `width=#1\linewidth`，对高宽比 < ~2 的图（如 poster 概览图 3:2、性能图 ~1.6:1），按宽度缩放后高度会超出可用文本区 → 图底贴住/越过脚线（用户反馈「触底线」）。修复：在 `\includegraphics` 中**同时加** `height=0.60\textheight,keepaspectratio`，让 LaTeX 在宽高超限时自动等比缩小。默认 scale 从 0.72 降至 0.68，caption skip 从 0.35em 降至 0.25em。同时可将 frametitle 底部 skip 从 `0.7em` 减到 `0.55em` 以整体上移内容。此修复已写入主题文件 `beamerthemeMinSwiss.sty`；新建 deck 应直接使用带 height 约束的版本。
 - **xelatex 沙箱写字节码被拦**：跑任何 python 脚本前设 `PYTHONDONTWRITEBYTECODE=1`，否则 `__pycache__` 写入被拒导致 `Permission Denied`。
 
 ## 文件地图
 - `assets/theme/beamerthemeMinSwiss.sty`（+ color/font）— 锁定设计系统（含 `\mInsSteps`、`\mInsIcon`）。
 - `assets/diagrams/common.tex` — 绘制图共享的 Swiss 设计令牌 + TikZ 构件；被 `*.diag.tex` 的 `\input{common}` 引用。
-- `references/academic-deck-rubric.md` — 质量清单（含 v3 图标/三类图/背景检查）。
+- `references/academic-deck-rubric.md` — 质量清单（含图标/三类图/背景检查）。
 - `references/extraction-guide.md` — 输入解析 + 逻辑理解 + 图表/算法/背景规范。
 - `scripts/validate_deck.py` — 结构/配色检查（帧数默认 16–34，典型 22–30）。
-- `scripts/build_deck.sh` — 仅编译 PDF（`latexmk -xelatex`）；不导出 PowerPoint。
+- `scripts/build_deck.sh` — 仅编译 PDF（`latexmk -xelatex`）。
 - `scripts/make_diagrams.py` — 将 `*.diag.tex` 用 xelatex 编译为 PDF 图。
 - `scripts/crop_figure.py` — 归一化坐标精确裁切文内图（①）；支持 `--tight` 白边剔除、`--largest` 最大连通域、`--pad-px` 像素留白、边缘 1px 精修。
 - `scripts/fetch_web_asset.py` — 抓取 CC 授权网络图并写 `CREDITS.md`（③）。

@@ -7,11 +7,11 @@
 
 ---
 
-## 特性（v3）
+## 特性
 
 - **Swiss 锁定设计系统**：`assets/theme/` 内置 MinSwiss 主题（颜色、字体、版式、图标、步骤环境全部锁定）。全篇仅 **1 个锚点色**（朱红 `#E5484D`）用于强调，其余皆黑/灰/白。
 - **图标（fontawesome5）**：`\mInsIcon{name}` 在锚点色中以小图标作小节/要点标记；`\mInsIcon[mInsMuted]{name}` 用中性灰作非强调标签。
-- **三类图源，主动组合**（这是 v3 的核心）：
+- **三类图源，主动组合**（这是本 Skill 的核心）：
   1. **精确裁切文内图**（`scripts/crop_figure.py`）——从论文已有 PNG/PDF 图中按归一化坐标裁出特定子面板，聚焦关键细节；支持 `--tight` 白边剔除、`--largest` 最大连通域、`--pad-px` 像素留白、边缘 1px 精修。
   2. **按内容绘制**（`assets/diagrams/common.tex` + `scripts/make_diagrams.py`）——把论文概念/协议/威胁模型画成独立 TikZ 图，编译为 PDF 后再 `\includegraphics`；所有绘制图共用同一 Swiss 设计令牌。
   3. **网络实例图**（`scripts/fetch_web_asset.py`）——为背景/动机补充真实世界示例图（IoT 设备、PUF 硅片、RFID 等），**仅限 CC-BY / CC-BY-SA / 公有领域**，且必须写 `CREDITS.md` 署名。
@@ -19,7 +19,7 @@
 - **原生中文 + 数学公式**：基于 XeLaTeX，中文字体与公式原生渲染。
 - **严格自检**：`validate_deck.py` 做结构/配色检查，`build_deck.sh` 编译即验证。
 
-> ⚠️ 本 Skill **只交付 Beamer PDF，不输出 PowerPoint**。PPTX 导出（图像型回退与原生方案）已移除——若你需要 `.pptx` 请另行说明。
+> 📦 交付物：本 Skill 输出 Beamer 源文件 `deck.tex` 与编译好的 `deck.pdf`，作为汇报 / 演示用的极简幻灯片。
 
 ---
 
