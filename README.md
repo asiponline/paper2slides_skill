@@ -1,6 +1,6 @@
 # paper-slides · 论文秒变瑞士极简风 Slides
 
-> 一个 [WorkBuddy](https://www.codebuddy.cn) Skill：把学术论文（PDF / LaTeX 源 / 论文工程目录）自动转化为**瑞士国际主义（Swiss）极简风格**的 Beamer 幻灯片（`.tex` + 编译出的 `.pdf`）。
+> 一个 Agent Skill：把学术论文（PDF / LaTeX 源 / 论文工程目录）自动转化为**瑞士国际主义（Swiss）极简风格**的 Beamer 幻灯片（`.tex` + 编译出的 `.pdf`）。
 
 设计哲学只有一句话：**锁定版式，禁止自由发挥；单一锚点色；先读懂逻辑，再生成内容；编译即自检。**
 杜绝“AI 味”土味设计——不堆渐变、不撒彩虹色、不手搓花哨盒子。
@@ -23,16 +23,16 @@
 
 ---
 
-## 安装（WorkBuddy Skill）
+## 安装（Agent Skill）
 
-把本仓库作为用户级 Skill 放入 WorkBuddy 的技能目录即可：
+把本仓库作为 Agent Skill 放入你的 Agent 技能目录即可：
 
 ```bash
-# 方式一：直接克隆到技能目录
+# 方式一：直接克隆到技能目录（路径依你的 Agent 而定）
 git clone https://github.com/asiponline/paper2slides_skill.git \
-  ~/.workbuddy/skills/paper-slides
+  <你的 Agent 技能目录>/paper-slides
 
-# 方式二：下载 ZIP 后解压到 ~/.workbuddy/skills/paper-slides/
+# 方式二：下载 ZIP 后解压到 <你的 Agent 技能目录>/paper-slides/
 ```
 
 目录结构需保持 `SKILL.md` 在根、`assets/`、`scripts/`、`references/`、`examples/` 同级的布局。
@@ -41,7 +41,7 @@ git clone https://github.com/asiponline/paper2slides_skill.git \
 
 ## 快速开始
 
-在 WorkBuddy 对话框里直接说：
+在 Agent 对话框里直接说：
 
 > “用 paper-slides 把这篇论文做成约 26 页极简汇报 slides，背景深挖、用上图标和真实实例图。”
 
@@ -125,4 +125,4 @@ paper-slides/
 
 ---
 
-> 由 [asiponline](https://github.com/asiponline) 维护 · 基于 WorkBuddy Skill 框架
+> 由 [asiponline](https://github.com/asiponline) 维护 · 一个开源 Agent Skill
